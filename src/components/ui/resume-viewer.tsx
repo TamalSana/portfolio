@@ -5,13 +5,16 @@ import { ArrowUpRight, Download, FileText } from "lucide-react";
 import { ctaClass } from "@/components/ui/primitives";
 
 export function ResumeViewer({ resumeUrl }: { resumeUrl: string }) {
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const resolvedUrl = `${basePath}${resumeUrl}`;
+
   const [status, setStatus] = useState<"checking" | "available" | "missing">(
     "checking"
   );
 
   useEffect(() => {
     let cancelled = false;
-    fetch(resumeUrl, { method: "HEAD" })
+    fetch(resolvedUrl, { method: "HEAD" })
       .then((res) => {
         if (!cancelled) {
           setStatus(res.ok ? "available" : "missing");
@@ -23,18 +26,18 @@ export function ResumeViewer({ resumeUrl }: { resumeUrl: string }) {
     return () => {
       cancelled = true;
     };
-  }, [resumeUrl]);
+  }, [resolvedUrl]);
 
   if (status === "available") {
     return (
       <div className="space-y-6">
         <div className="flex flex-wrap items-center gap-4">
-          <a href={resumeUrl} download className={ctaClass}>
+          <a href={resolvedUrl} download className={ctaClass}>
             <Download className="h-4 w-4" />
             Download PDF
           </a>
           <a
-            href={resumeUrl}
+            href={resolvedUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 px-1 py-3 font-mono text-sm text-muted transition-colors hover:text-bone"
@@ -46,7 +49,7 @@ export function ResumeViewer({ resumeUrl }: { resumeUrl: string }) {
 
         <div className="overflow-hidden rounded-[var(--radius)] border border-line bg-surface">
           <iframe
-            src={resumeUrl}
+            src={resolvedUrl}
             title="Tamal Sana Resume"
             className="h-[78vh] min-h-[560px] w-full"
           />
