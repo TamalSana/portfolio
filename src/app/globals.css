@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* graphite & ember design tokens (adapted from sunnypatell/Portfolio) */
+@theme {
+  --color-ink: #0b0d0f;
+  --color-ink-2: #0e1113;
+  --color-surface: #121518;
+  --color-surface-2: #191d21;
+  --color-line: #262b30;
+  --color-field: #5a646d;
+  --color-bone: #ede8dc;
+  --color-bone-dim: #c7c3ba;
+  --color-muted: #8a929b;
+  --color-ember: #d9663d;
+  --color-ember-bright: #e8794e;
+  --color-ember-deep: #b5431f;
+  --color-dot-inactive: #2c3338;
+
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --font-display: var(--font-display-src);
+  --font-body: var(--font-body-src);
+  --font-mono: var(--font-mono-src);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background-color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-ember);
+  color: #0b0d0f;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  margin: 0.75rem;
+  transform: translateY(-150%);
+  border: 1px solid var(--color-field);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  padding: 0.5rem 1rem;
+  color: var(--color-bone);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
